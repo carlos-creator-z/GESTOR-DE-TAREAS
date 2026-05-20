@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Gestor de Tareas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar__logo">
+            <span class="sidebar__logo-mark">TF</span>
+            <span class="sidebar__logo-text">TaskFlow</span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="#" class="sidebar__link sidebar__link--active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="#" class="sidebar__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Tareas
+            </a>
+        </nav>
+        <div class="sidebar__stats">
+            <p class="sidebar__stats-label">Tareas activas</p>
+            <span class="sidebar__stats-num" id="activeCount">—</span>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar__title">
+                <h1>Mis Tareas</h1>
+                <p>Organiza, prioriza y ejecuta</p>
+            </div>
+            <button class="btn-new" id="btnOpenModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nueva Tarea
+            </button>
+        </header>
+
+        <!-- SEARCH + FILTER BAR -->
+        <div class="controls">
+            <div class="controls__search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="search" placeholder="Buscar tarea por nombre…">
+            </div>
+            <div class="controls__filters">
+                <button class="filter-btn filter-btn--active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="Pendiente">Pendiente</button>
+                <button class="filter-btn" data-filter="En Progreso">En Progreso</button>
+                <button class="filter-btn" data-filter="Finalizado">Finalizado</button>
+            </div>
+        </div>
+
+        <!-- TASK GRID -->
+        <div class="tasks-grid" id="tasks">
+            <div class="tasks-empty" id="emptyState">
+                <div class="tasks-empty__icon">📋</div>
+                <p>No hay tareas todavía.<br>¡Crea una nueva para empezar!</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL: NUEVA / EDITAR TAREA -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal__header">
+                <h2 class="modal__title" id="modalTitle">Nueva Tarea</h2>
+                <button class="modal__close" id="btnCloseModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="taskForm" class="modal__form">
+
+                <div class="form-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" placeholder="Nombre de la tarea" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" placeholder="¿En qué consiste esta tarea?" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Prioridad</label>
+                        <div class="select-wrapper">
+                            <select id="priority" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Baja">🟢 Baja</option>
+                                <option value="Media">🟡 Media</option>
+                                <option value="Alta">🔴 Alta</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <div class="select-wrapper">
+                            <select id="estado" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Finalizado">Finalizado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal__actions">
+                    <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+                    <button type="submit" class="btn-submit" id="btnSubmit">Crear Tarea</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
